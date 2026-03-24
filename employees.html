@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkFlow | Сотрудники</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fas fa-cube"></i>
+            <span>workflow</span>
+        </div>
+        
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-th-large"></i>
+                <span>Дашборд</span>
+            </a>
+            <a href="employees.html" class="nav-item active">
+                <i class="fas fa-users"></i>
+                <span>Сотрудники</span>
+            </a>
+            <a href="attendance.html" class="nav-item">
+                <i class="fas fa-calendar-check"></i>
+                <span>Посещаемость</span>
+            </a>
+            <a href="analytics.html" class="nav-item">
+                <i class="fas fa-chart-pie"></i>
+                <span>Аналитика</span>
+            </a>
+        </nav>
+    </div>
+
+    <main class="main-content">
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchEmployeeInput" placeholder="Поиск сотрудников...">
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-primary" onclick="openAddEmployeeModal()">
+                    <i class="fas fa-user-plus"></i>
+                    Добавить
+                </button>
+            </div>
+        </header>
+
+        <div class="page-header">
+            <h1>Управление сотрудниками</h1>
+            <p class="page-description">Просмотр и редактирование информации о сотрудниках</p>
+        </div>
+
+        <div class="filters-bar">
+            <div class="filter-group">
+                <i class="fas fa-filter"></i>
+                <select id="filterDepartment">
+                    <option value="">Все отделы</option>
+                    <option value="IT">IT</option>
+                    <option value="HR">HR</option>
+                    <option value="Sales">Продажи</option>
+                    <option value="Marketing">Маркетинг</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <i class="fas fa-sort"></i>
+                <select id="sortBy">
+                    <option value="name">По имени</option>
+                    <option value="department">По отделу</option>
+                    <option value="date">По дате добавления</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-section">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Сотрудник</th>
+                            <th>Должность</th>
+                            <th>Отдел</th>
+                            <th>Email</th>
+                            <th>Телефон</th>
+                            <th>Статус</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employeesTableBody">
+                        <tr>
+                            <td colspan="7" class="empty-state">
+                                <i class="fas fa-users-slash"></i>
+                                <p>Нет данных о сотрудниках</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div id="addEmployeeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="employeeModalTitle">Добавить сотрудника</h3>
+                <button class="close-btn" onclick="closeModal('addEmployeeModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="addEmployeeForm">
+                <input type="hidden" id="editEmployeeId">
+                <div class="form-group">
+                    <label>ФИО сотрудника</label>
+                    <input type="text" id="empName" required placeholder="Иванов Иван Иванович">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Должность</label>
+                        <input type="text" id="empPosition" required placeholder="Разработчик">
+                    </div>
+                    <div class="form-group">
+                        <label>Отдел</label>
+                        <select id="empDepartment" required>
+                            <option value="">Выберите</option>
+                            <option value="IT">IT</option>
+                            <option value="HR">HR</option>
+                            <option value="Sales">Продажи</option>
+                            <option value="Marketing">Маркетинг</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="empEmail" placeholder="ivanov@company.com">
+                </div>
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="tel" id="empPhone" placeholder="+7 (999) 999-99-99">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addEmployeeModal')">Отмена</button>
+                    <button type="submit" class="btn btn-primary" id="submitEmployeeBtn">Добавить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

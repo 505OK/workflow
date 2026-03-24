@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkFlow | Посещаемость</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fas fa-cube"></i>
+            <span>workflow</span>
+        </div>
+        
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-th-large"></i>
+                <span>Дашборд</span>
+            </a>
+            <a href="employees.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Сотрудники</span>
+            </a>
+            <a href="attendance.html" class="nav-item active">
+                <i class="fas fa-calendar-check"></i>
+                <span>Посещаемость</span>
+            </a>
+            <a href="analytics.html" class="nav-item">
+                <i class="fas fa-chart-pie"></i>
+                <span>Аналитика</span>
+            </a>
+        </nav>
+    </div>
+
+    <main class="main-content">
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Поиск по записям...">
+                </div>
+            </div>
+        </header>
+
+        <div class="page-header">
+            <h1>Журнал посещаемости</h1>
+            <p class="page-description">История отметок прихода и ухода сотрудников</p>
+        </div>
+
+        <div class="stats-cards">
+            <div class="stat-card small">
+                <div class="stat-icon" style="background: #4ECDC4">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="todayTotal">0</span>
+                    <span class="stat-label">Всего отметок</span>
+                </div>
+            </div>
+            <div class="stat-card small">
+                <div class="stat-icon" style="background: #0D8C7F">
+                    <i class="fas fa-sign-in-alt"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="todayCheckIns">0</span>
+                    <span class="stat-label">Приходов</span>
+                </div>
+            </div>
+            <div class="stat-card small">
+                <div class="stat-icon" style="background: #FF6B6B">
+                    <i class="fas fa-sign-out-alt"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="todayCheckOuts">0</span>
+                    <span class="stat-label">Уходов</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="filters-bar">
+            <div class="filter-group">
+                <i class="fas fa-calendar"></i>
+                <input type="date" id="filterDate">
+            </div>
+            <div class="filter-group">
+                <i class="fas fa-filter"></i>
+                <select id="filterDepartment">
+                    <option value="">Все отделы</option>
+                    <option value="IT">IT</option>
+                    <option value="HR">HR</option>
+                    <option value="Sales">Продажи</option>
+                    <option value="Marketing">Маркетинг</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <i class="fas fa-tag"></i>
+                <select id="filterType">
+                    <option value="">Все типы</option>
+                    <option value="check-in">Только приход</option>
+                    <option value="check-out">Только уход</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-section">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Дата</th>
+                            <th>Сотрудник</th>
+                            <th>Отдел</th>
+                            <th>Тип</th>
+                            <th>Время</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceTableBody">
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                <i class="fas fa-calendar-times"></i>
+                                <p>Нет записей о посещаемости</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div id="timeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="timeModalTitle">Отметить время</h3>
+                <button class="close-btn" onclick="closeModal('timeModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="timeForm">
+                <input type="hidden" id="timeType">
+                <div class="form-group">
+                    <label>Сотрудник</label>
+                    <select id="timeEmployee" required>
+                        <option value="">Выберите сотрудника</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Время</label>
+                    <input type="datetime-local" id="timeValue" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('timeModal')">Отмена</button>
+                    <button type="submit" class="btn btn-primary" id="timeSubmitBtn">Отметить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkFlow | Аналитика</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fas fa-cube"></i>
+            <span>workflow</span>
+        </div>
+        
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-th-large"></i>
+                <span>Дашборд</span>
+            </a>
+            <a href="employees.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Сотрудники</span>
+            </a>
+            <a href="attendance.html" class="nav-item">
+                <i class="fas fa-calendar-check"></i>
+                <span>Посещаемость</span>
+            </a>
+            <a href="analytics.html" class="nav-item active">
+                <i class="fas fa-chart-pie"></i>
+                <span>Аналитика</span>
+            </a>
+        </nav>
+    </div>
+
+    <main class="main-content">
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="page-title">
+                    <h2>Аналитика и отчеты</h2>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-header">
+            <h1>Аналитика посещаемости</h1>
+            <p class="page-description">Статистика и аналитические данные по сотрудникам</p>
+        </div>
+
+        <div class="analytics-grid">
+            <div class="analytics-card">
+                <h3>Средняя посещаемость</h3>
+                <div class="analytics-value" id="avgAttendance">85%</div>
+                <div class="analytics-trend positive">
+                    <i class="fas fa-arrow-up"></i> +5% за месяц
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <h3>Среднее опоздание</h3>
+                <div class="analytics-value" id="avgLate">12 мин</div>
+                <div class="analytics-trend negative">
+                    <i class="fas fa-arrow-down"></i> +2 мин
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <h3>Самый пунктуальный</h3>
+                <div class="analytics-value" id="mostPunctual">Иванов И.</div>
+                <div class="analytics-sub">0 опозданий</div>
+            </div>
+
+            <div class="analytics-card">
+                <h3>Часы за месяц</h3>
+                <div class="analytics-value" id="totalHours">1,245</div>
+                <div class="analytics-sub">отработано всего</div>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3>Посещаемость по дням</h3>
+                <div class="chart-placeholder">
+                    <i class="fas fa-chart-line"></i>
+                    <p>График посещаемости</p>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h3>Распределение по отделам</h3>
+                <div class="chart-placeholder">
+                    <i class="fas fa-chart-pie"></i>
+                    <p>Диаграмма отделов</p>
+                </div>
+            </div>
+
+            <div class="chart-card full-width">
+                <h3>Динамика опозданий</h3>
+                <div class="chart-placeholder">
+                    <i class="fas fa-chart-bar"></i>
+                    <p>Гистограмма опозданий</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-section">
+            <div class="table-header">
+                <h2>Детальная статистика по сотрудникам</h2>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Сотрудник</th>
+                            <th>Отдел</th>
+                            <th>Всего дней</th>
+                            <th>Опозданий</th>
+                            <th>Пунктуальность</th>
+                            <th>Часов</th>
+                        </tr>
+                    </thead>
+                    <tbody id="analyticsTableBody">
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                <i class="fas fa-chart-simple"></i>
+                                <p>Нет данных для анализа</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkFlow | Дашборд</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="dashboard-page">
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fas fa-cube"></i>
+            <span>workflow</span>
+        </div>
+        
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item active">
+                <i class="fas fa-th-large"></i>
+                <span>Дашборд</span>
+            </a>
+            <a href="employees.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Сотрудники</span>
+            </a>
+            <a href="attendance.html" class="nav-item">
+                <i class="fas fa-calendar-check"></i>
+                <span>Посещаемость</span>
+            </a>
+            <a href="analytics.html" class="nav-item">
+                <i class="fas fa-chart-pie"></i>
+                <span>Аналитика</span>
+            </a>
+        </nav>
+    </div>
+
+    <main class="main-content">
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Поиск...">
+                </div>
+            </div>
+        </header>
+
+        <div class="welcome-section">
+            <div>
+                <h1>Добро пожаловать! 👋</h1>
+                <p class="date-today" id="currentDateTime"></p>
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="refreshBtn">
+                    <i class="fas fa-sync-alt"></i>
+                    Обновить
+                </button>
+            </div>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background: linear-gradient(135deg, #0D8C7F, #0B5E4F);">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="kpi-info">
+                    <h3 id="totalEmployees">0</h3>
+                    <p>Всего сотрудников</p>
+                </div>
+                <div class="kpi-trend positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>12%</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background: linear-gradient(135deg, #FF6B6B, #C92A2A);">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="kpi-info">
+                    <h3 id="presentToday">0</h3>
+                    <p>На работе сегодня</p>
+                </div>
+                <div class="kpi-trend positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>5%</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background: linear-gradient(135deg, #4ECDC4, #2C7A6E);">
+                    <i class="fas fa-user-clock"></i>
+                </div>
+                <div class="kpi-info">
+                    <h3 id="onTime">0</h3>
+                    <p>Пришли вовремя</p>
+                </div>
+                <div class="kpi-trend positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>8%</span>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background: linear-gradient(135deg, #FFD93D, #B78C1A);">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="kpi-info">
+                    <h3 id="lateToday">0</h3>
+                    <p>Опоздавшие</p>
+                </div>
+                <div class="kpi-trend negative">
+                    <i class="fas fa-arrow-down"></i>
+                    <span>2%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <div class="quick-card" onclick="openAddEmployeeModal()">
+                <i class="fas fa-user-plus"></i>
+                <span>Добавить сотрудника</span>
+            </div>
+            <div class="quick-card" onclick="openCheckInModal()">
+                <i class="fas fa-sign-in-alt"></i>
+                <span>Отметить приход</span>
+            </div>
+            <div class="quick-card" onclick="openCheckOutModal()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Отметить уход</span>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <div class="content-card">
+                <div class="card-header">
+                    <h2>Последние отметки</h2>
+                    <a href="attendance.html" class="view-all">Все записи →</a>
+                </div>
+                <div class="recent-attendance" id="recentAttendance">
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="card-header">
+                    <h2>Сейчас на работе</h2>
+                    <span class="live-badge">
+                        <span class="live-dot"></span>
+                        LIVE
+                    </span>
+                </div>
+                <div class="active-employees" id="activeEmployees">
+                </div>
+            </div>
+        </div>
+
+        <div class="table-section">
+            <div class="table-header">
+                <h2>Последние сотрудники</h2>
+                <a href="employees.html" class="view-all">Все сотрудники →</a>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Сотрудник</th>
+                            <th>Должность</th>
+                            <th>Отдел</th>
+                            <th>Статус</th>
+                            <th>Приход</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dashboardEmployeesTable">
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                <i class="fas fa-users-slash"></i>
+                                <p>Нет данных о сотрудниках</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div id="addEmployeeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Добавить сотрудника</h3>
+                <button class="close-btn" onclick="closeModal('addEmployeeModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="addEmployeeForm">
+                <div class="form-group">
+                    <label>ФИО сотрудника</label>
+                    <input type="text" id="empName" required placeholder="Иванов Иван Иванович">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Должность</label>
+                        <input type="text" id="empPosition" required placeholder="Разработчик">
+                    </div>
+                    <div class="form-group">
+                        <label>Отдел</label>
+                        <select id="empDepartment" required>
+                            <option value="">Выберите</option>
+                            <option value="IT">IT</option>
+                            <option value="HR">HR</option>
+                            <option value="Sales">Продажи</option>
+                            <option value="Marketing">Маркетинг</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="empEmail" placeholder="ivanov@company.com">
+                </div>
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="tel" id="empPhone" placeholder="+7 (999) 999-99-99">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addEmployeeModal')">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Добавить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="timeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="timeModalTitle">Отметить время</h3>
+                <button class="close-btn" onclick="closeModal('timeModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="timeForm">
+                <input type="hidden" id="timeType">
+                <div class="form-group">
+                    <label>Сотрудник</label>
+                    <select id="timeEmployee" required>
+                        <option value="">Выберите сотрудника</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Время</label>
+                    <input type="datetime-local" id="timeValue" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('timeModal')">Отмена</button>
+                    <button type="submit" class="btn btn-primary" id="timeSubmitBtn">Отметить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
