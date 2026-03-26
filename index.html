@@ -261,6 +261,78 @@
 
     <div id="toast" class="toast"></div>
 
+<div id="addEmployeeModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="employeeModalTitle">Добавить сотрудника</h3>
+            <button class="close-btn" onclick="closeModal('addEmployeeModal')">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <form id="addEmployeeForm">
+            <input type="hidden" id="editEmployeeId">
+            <div class="form-group">
+                <label>ФИО сотрудника</label>
+                <input type="text" id="empName" required placeholder="Иванов Иван Иванович">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Должность</label>
+                    <input type="text" id="empPosition" required placeholder="Разработчик">
+                </div>
+                <div class="form-group">
+                    <label>Отдел</label>
+                    <select id="empDepartment" required>
+                        <option value="">Выберите</option>
+                        <option value="IT">IT</option>
+                        <option value="HR">HR</option>
+                        <option value="Sales">Продажи</option>
+                        <option value="Marketing">Маркетинг</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="empEmail" placeholder="ivanov@company.com">
+            </div>
+            <div class="form-group">
+                <label>Телефон</label>
+                <input type="tel" id="empPhone" placeholder="+7 (999) 999-99-99">
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('addEmployeeModal')">Отмена</button>
+                <button type="submit" class="btn btn-primary" id="submitEmployeeBtn">Добавить</button>
+            </div>
+        </form>
+    </div>
+</div>
+    <div id="addEmployeeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="employeeModalTitle">Добавить сотрудника</h3>
+                <button class="close-btn" onclick="closeModal('addEmployeeModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="addEmployeeForm">
+                <input type="hidden" id="editEmployeeId">
+                <div class="form-group">
+                    <label>ФИО сотрудника</label>
+                    <input type="text" id="empName" required placeholder="Иванов Иван Иванович">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Должность</label>
+                        <input type="text" id="empPosition" required placeholder="Разработчик">
+                    </div>
+                    <div class="form-group">
+                        <label>Отдел</label>
+                        <select id="empDepartment" required>
+                            <option value="">Выберите</option>
+                            <option value="IT">IT</option>
+                            <option value="HR">HR</option>
+                            <option value="Sales">Продажи</option>
+
     <script src="script.js"></script>
 </body>
 </html>
